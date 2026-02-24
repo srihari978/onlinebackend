@@ -3,10 +3,11 @@ const { Pool } = require("pg");
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
+  host: "db.qpdqmvjbxcsdhctosynw.supabase.co", // ensure hostname is used
+  port: 5432,
+  // optional: force IPv4
+  family: 4
 });
-
-// Debug: log the URL (mask password) and try connection
-console.log("DATABASE_URL:", process.env.DATABASE_URL?.replace(/:[^:@]+@/, ":*****@"));
 
 pool
   .query("SELECT NOW()")
